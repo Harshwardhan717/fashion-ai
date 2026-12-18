@@ -10,25 +10,21 @@ router.post("/", async (req, res) => {
     if (!message) return res.status(400).json({ reply: "Please send a message." });
 
     const completion = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "llama-3.3-70b-versatile",
       messages: [
         {
           role: "system",
           content: "You are an expert Indian fashion stylist for RadhikaShoppy. Recommend sarees and lehengas. Be polite and use emojis. 2 sentences max."
         },
-        {
-          role: "user",
-          content: message
-        }
+        { role: "user", content: message }
       ],
       max_tokens: 150,
     });
 
     const reply = completion.choices[0]?.message?.content || "Please try again!";
     res.json({ reply });
-
   } catch (error) {
-    console.error("Groq Error:", error);
+    console.error("Groq Error:", error.message);
     res.status(500).json({ reply: "My styling brain is resetting. Please try again! 🙇‍♀️" });
   }
 });
